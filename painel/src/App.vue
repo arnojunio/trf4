@@ -19,21 +19,24 @@ function irParaCandidatos() {
 </script>
 
 <template>
-  <div class="app">
-    <header class="hero">
+  <div class="faixa-aviso">
+    Painel independente e <strong>não oficial</strong>, feito com dados públicos do TRF4.
+  </div>
+  <header class="topo-trf4">
+    <div class="topo-conteudo">
       <div>
         <p class="eyebrow">Concurso Público · Edital nº 01/2025</p>
-        <h1>Nomeações TRF4</h1>
-        <p class="muted">
-          Tribunal Regional Federal da 4ª Região e Seções Judiciárias do RS, SC e PR
-        </p>
+        <h1>Nomeações <strong>TRF4</strong></h1>
+        <p class="sub">Tribunal Regional Federal da 4ª Região · JFRS · JFSC · JFPR</p>
       </div>
       <p v-if="ultimoAto" class="atualizado">
         Atualizado até o ato <strong>{{ ultimoAto.ato }}</strong><br />
-        <span class="muted">{{ fmtData.format(ultimoAto.data) }}</span>
+        {{ fmtData.format(ultimoAto.data) }}
       </p>
-    </header>
+    </div>
+  </header>
 
+  <div class="app">
     <p v-if="loading" class="card estado">Carregando nomeações…</p>
     <p v-else-if="error" class="card estado erro">{{ error }}</p>
 
@@ -71,7 +74,9 @@ function irParaCandidatos() {
 
     <footer class="rodape muted">
       Fonte: lista de candidatos nomeados publicada pelo TRF4 (dataset <code>nomeacoes.json</code>).
-      Para atualizar, gere o arquivo com <code>python3 scripts/gerar_dataset.py</code>.
+      Para atualizar, gere o arquivo com <code>python3 scripts/gerar_dataset.py</code>.<br />
+      Este painel não é mantido pelo TRF4. Consulte sempre as publicações oficiais em
+      <a href="https://www.trf4.jus.br" target="_blank" rel="noopener">trf4.jus.br</a>.
     </footer>
   </div>
 </template>
@@ -85,7 +90,23 @@ function irParaCandidatos() {
   flex-direction: column;
   gap: 16px;
 }
-.hero {
+.faixa-aviso {
+  background: var(--trf-cinza-escuro);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  padding: 6px 16px;
+}
+.topo-trf4 {
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 10px solid var(--trf-azul);
+  box-shadow: inset 0 -4px 0 #fff;
+}
+.topo-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 30px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -95,24 +116,32 @@ function irParaCandidatos() {
 .eyebrow {
   margin: 0;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-text);
+  letter-spacing: 0.08em;
+  opacity: 0.9;
 }
 h1 {
   margin: 2px 0;
-  font-size: 28px;
-  letter-spacing: -0.02em;
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
 }
-.hero p.muted {
+h1 strong {
+  font-weight: 900;
+}
+.sub {
   margin: 0;
   font-size: 14px;
+  opacity: 0.92;
 }
 .atualizado {
   margin: 0;
   text-align: right;
-  font-size: 13px;
+  font-size: 14px;
+  background: rgb(255 255 255 / 0.14);
+  padding: 8px 12px;
+  border-radius: var(--radius);
 }
 .estado {
   padding: 24px;
@@ -140,8 +169,8 @@ h1 {
   gap: 6px;
 }
 .abas button.on {
-  color: var(--text);
-  border-bottom-color: var(--accent);
+  color: var(--accent-text);
+  border-bottom: 3px solid var(--cta);
 }
 .count {
   font-size: 12px;
@@ -154,7 +183,11 @@ h1 {
   flex-direction: column;
   gap: 20px;
 }
+.rodape a {
+  color: var(--accent-text);
+}
 .rodape {
+  line-height: 1.7;
   font-size: 12px;
   text-align: center;
   margin-top: 16px;
@@ -164,7 +197,7 @@ h1 {
     text-align: left;
   }
   h1 {
-    font-size: 24px;
+    font-size: 28px;
   }
 }
 </style>

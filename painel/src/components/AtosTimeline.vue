@@ -18,7 +18,7 @@ function alterna(ato: number) {
 <template>
   <section class="card bloco">
     <header>
-      <h2>Nomeações por ato</h2>
+      <h2 class="titulo-secao">Nomeações por ato</h2>
       <p class="muted">Clique em uma barra para filtrar pelo ato.</p>
     </header>
     <div class="chart" role="list">
@@ -55,10 +55,6 @@ function alterna(ato: number) {
 .bloco {
   padding: 16px;
 }
-header h2 {
-  margin: 0;
-  font-size: 16px;
-}
 header p {
   margin: 2px 0 0;
   font-size: 13px;
@@ -79,7 +75,7 @@ header p {
   border: 0;
   padding: 0;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .col:focus-visible {
   outline: 2px solid var(--accent);
@@ -144,7 +140,7 @@ header p {
   padding: 8px 10px;
   background: var(--text);
   color: var(--surface);
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-size: 12px;
   text-align: left;
   pointer-events: none;

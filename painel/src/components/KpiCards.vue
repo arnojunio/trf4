@@ -76,7 +76,8 @@ const kpis = computed(() => {
   color: var(--text-2);
 }
 .destaque {
-  border-color: var(--accent);
+  border-color: var(--cta);
+  border-top-width: 4px;
 }
 @media (max-width: 860px) {
   .kpis {

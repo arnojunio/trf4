@@ -31,7 +31,7 @@ function verCandidatos(g: GrupoVaga) {
   <section class="progresso">
     <header class="topo">
       <div>
-        <h2>Até onde a lista andou</h2>
+        <h2 class="titulo-secao">Até onde a lista andou</h2>
         <p class="muted">
           Maior classificação nomeada em cada localidade e cargo. Os círculos mostram cada
           classificação já chamada (s/c = nomeado sem número de classificação na lista).
@@ -106,10 +106,6 @@ function verCandidatos(g: GrupoVaga) {
   gap: 12px;
   flex-wrap: wrap;
 }
-h2 {
-  margin: 0;
-  font-size: 18px;
-}
 .topo p {
   margin: 2px 0 0;
   font-size: 13px;
@@ -139,8 +135,15 @@ h2 {
   margin-top: 20px;
 }
 h3 {
-  font-size: 15px;
+  font-size: 16px;
   margin: 0 0 10px;
+  padding: 6px 12px;
+  background: var(--trf-azul);
+  color: #fff;
+  border-radius: var(--radius);
+}
+h3 .muted {
+  color: rgb(255 255 255 / 0.85);
 }
 h3 .muted {
   font-weight: 400;
@@ -223,7 +226,7 @@ h3 .muted {
   color: var(--pcd);
 }
 .pos.novo {
-  border-color: var(--novo);
+  border-color: var(--novo-borda);
 }
 .pos.sc {
   font-size: 10px;

@@ -87,7 +87,7 @@ watch(
   gap: 8px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: var(--text-3);
   height: 40px;
@@ -110,7 +110,7 @@ select {
   width: 100%;
   padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg);
   cursor: pointer;
 }

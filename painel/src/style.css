@@ -1,48 +1,63 @@
+/* Paleta inspirada no portal da Justiça Federal da 4ª Região (trf4.jus.br) */
 :root {
-  --bg: #f4f3ef;
-  --surface: #fcfcfb;
-  --surface-2: #efeee9;
-  --border: #dddcd5;
-  --text: #0b0b0b;
-  --text-2: #52514e;
-  --text-3: #75746e;
-  --accent: #2a78d6;
-  --accent-soft: #dbe8f8;
-  --accent-text: #1c5cab;
-  --bar: #2a78d6;
-  --bar-muted: #b7d3f6;
+  --trf-azul: #11437a;
+  --trf-verde: #339999;
+  --trf-laranja: #ff6600;
+  --trf-cinza-escuro: #333333;
+
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --surface-2: #ecf0f1;
+  --border: #d4d4d4;
+  --text: #333333;
+  --text-2: #575b5b;
+  --text-3: #666666;
+  --heading: #2b8585;
+  --header-bg: #339999;
+  --header-text: #ffffff;
+  --accent: #11437a;
+  --accent-soft: #e3ebf4;
+  --accent-text: #11437a;
+  --cta: #ff6600;
+  --bar: #11437a;
+  --bar-muted: #a9bfd8;
   --pcd: #6250d6;
   --pcd-soft: #e8e5fa;
-  --lg: #a15c00;
-  --lg-soft: #fbeed7;
-  --novo: #0d7a52;
-  --novo-soft: #d8f2e6;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 2px 8px rgb(0 0 0 / 0.04);
-  --radius: 12px;
+  --lg: #236e6e;
+  --lg-soft: #e0f0f0;
+  --novo: #b84700;
+  --novo-soft: #ffe6bf;
+  --novo-borda: #ff6600;
+  --shadow: none;
+  --radius: 4px;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121211;
-    --surface: #1a1a19;
-    --surface-2: #242422;
-    --border: #34342f;
-    --text: #f0efec;
-    --text-2: #c3c2b7;
-    --text-3: #9b9a90;
-    --accent: #3987e5;
-    --accent-soft: #1c2c42;
-    --accent-text: #86b6ef;
-    --bar: #3987e5;
-    --bar-muted: #1c5cab;
+    --bg: #121416;
+    --surface: #1b1e21;
+    --surface-2: #25292d;
+    --border: #363b40;
+    --text: #ecf0f1;
+    --text-2: #c2c7cb;
+    --text-3: #9aa1a7;
+    --heading: #5cc2c2;
+    --header-bg: #1f6464;
+    --header-text: #ffffff;
+    --accent: #6a9fd8;
+    --accent-soft: #1a2c44;
+    --accent-text: #9cc0e8;
+    --cta: #ff7a26;
+    --bar: #4f8ad0;
+    --bar-muted: #22436b;
     --pcd: #9085e9;
     --pcd-soft: #2a2647;
-    --lg: #e8a33a;
-    --lg-soft: #3a2c14;
-    --novo: #4cc995;
-    --novo-soft: #163527;
-    --shadow: none;
+    --lg: #5cc2c2;
+    --lg-soft: #173535;
+    --novo: #ff9a4d;
+    --novo-soft: #3d2410;
+    --novo-borda: #ff7a26;
     color-scheme: dark;
   }
 }
@@ -62,7 +77,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family:
-    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    Lato, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 15px;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
@@ -117,4 +132,14 @@ select {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Títulos de seção no estilo do portal: minúsculos, verde-azulado, peso leve */
+.titulo-secao {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: lowercase;
+  color: var(--heading);
 }
